@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dashboard-paul
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app
+    envVars:
+      - fromGroup: bot-secrets
+
+  - type: worker
+    name: bot-paul
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - fromGroup: bot-secrets
